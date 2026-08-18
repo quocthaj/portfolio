@@ -46,8 +46,8 @@
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
      astro.config.mjs). These map them to font-display / font-body /
      font-mono utility classes. */
-  --font-display: var(--ff-display);
-  --font-body: var(--ff-body);
+  --font-display: var(--ff-sans), sans-serif;
+  --font-body: var(--ff-sans), sans-serif;
   --font-mono: var(--ff-mono);
 }
 

@@ -3,10 +3,23 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import { SITE } from '@/site.config';
 
-const tools = ['TypeScript', 'Astro', 'React', 'Figma', 'Tailwind CSS', 'Node.js'];
+const tools = [
+  'Python',
+  'TypeScript',
+  'LangGraph',
+  'FastAPI',
+  'Next.js',
+  'React',
+  'AWS',
+  'Qdrant',
+  'PostgreSQL',
+  'DynamoDB',
+  'Redis',
+  'Docker',
+];
 ---
 
-<BaseLayout title="About" description={`A bit about ${SITE.name} and how they work.`}>
+<BaseLayout title="About" description={`Giới thiệu về ${SITE.name} và kinh nghiệm làm việc.`}>
   <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
     <p class="text-ink-soft mb-6 font-mono text-xs tracking-[0.2em] uppercase">About</p>
 
@@ -14,25 +27,26 @@ const tools = ['TypeScript', 'Astro', 'React', 'Figma', 'Tailwind CSS', 'Node.js
       {SITE.role}.
     </h1>
 
-    <div class="prose prose-sm sm:prose-base mt-8 max-w-xl">
+    <div class="prose prose-sm sm:prose-base mt-8 max-w-2xl text-ink-soft">
       <p>
-        I start most projects by trying to find the smallest version of the problem — the one
-        screen, one flow, or one fix that actually matters — and build that first, properly, before
-        expanding outward.
+        Tôi là một Kỹ sư AI Full-Stack chuyên sâu về hệ thống <strong>LLM Agents</strong> và
+        <strong>Retrieval-Augmented Generation (RAG)</strong>. Tôi đã trực tiếp phát triển và
+        triển khai thành công 3 sản phẩm AI thực tế từ đầu đến cuối — một RAG agent tuân thủ pháp
+        lý tiếng Việt (sử dụng LangGraph, CRAG, và tìm kiếm kết hợp BM25+vector), một nền tảng học
+        thuật song ngữ không máy chủ trên AWS (Lambda, Step Functions, ReAct agent, Qdrant) và một
+        công cụ fintech kết hợp tính toán logic xác định với sinh ngôn ngữ tự nhiên từ LLM (Gemini,
+        Groq).
       </p>
       <p>
-        That usually means fewer features than a kickoff deck promises, and more attention to the
-        parts people interact with constantly: load times, empty states, error messages, the things
-        that quietly decide whether software feels good to use.
-      </p>
-      <p>
-        Outside of client and product work, I maintain a couple of small open-source tools and write
-        occasional notes on what I learn building them.
+        Với khả năng làm việc linh hoạt trên toàn bộ stack công nghệ (Python/TypeScript, FastAPI/Next.js,
+        AWS), tôi luôn kiểm chứng hiệu quả công việc của mình bằng các chỉ số benchmark thực tế (như độ chính
+        xác truy xuất, độ trễ và các bộ kiểm thử tự động) thay vì các giả định cảm tính.
       </p>
     </div>
 
-    <div class="mt-10">
-      <p class="text-ink-soft mb-3 font-mono text-xs tracking-[0.2em] uppercase">Tools</p>
+    {/* Kỹ năng & Công cụ */}
+    <div class="mt-12">
+      <p class="text-ink-soft mb-4 font-mono text-xs tracking-[0.2em] uppercase">Kỹ năng & Công cụ</p>
       <ul class="flex flex-wrap gap-2">
         {
           tools.map((tool) => (
@@ -44,6 +58,42 @@ const tools = ['TypeScript', 'Astro', 'React', 'Figma', 'Tailwind CSS', 'Node.js
       </ul>
     </div>
 
-    <Button href={`mailto:${SITE.email}`} class="mt-10">Get in touch</Button>
+    {/* Học vấn */}
+    <div class="mt-12">
+      <p class="text-ink-soft mb-4 font-mono text-xs tracking-[0.2em] uppercase">Học vấn</p>
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-ink font-medium">Trường Đại học Bách Khoa TP.HCM</span>
+            <span class="text-ink-soft font-mono text-xs">2022 – 2026 (Dự kiến)</span>
+          </div>
+          <p class="text-ink-soft text-xs mt-1">Chuyên ngành: Trí tuệ nhân tạo (Artificial Intelligence)</p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-ink font-medium">First Cloud AI Journey</span>
+            <span class="text-ink-soft font-mono text-xs">04/2026 – 08/2026</span>
+          </div>
+          <p class="text-ink-soft text-xs mt-1">Vai trò: Cloud Engineer</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Chứng chỉ */}
+    <div class="mt-12">
+      <p class="text-ink-soft mb-4 font-mono text-xs tracking-[0.2em] uppercase">Chứng chỉ</p>
+      <ul class="space-y-2 text-sm text-ink-soft list-disc pl-4">
+        <li>
+          <span class="text-ink">Agentic AI</span> (DeepLearning.AI) — 2026
+        </li>
+        <li>
+          <span class="text-ink">Intro to Machine Learning</span> (Kaggle) — 2025
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-12">
+      <Button href={`mailto:${SITE.email}`}>Get in touch</Button>
+    </div>
   </section>
 </BaseLayout>

@@ -1,22 +1,24 @@
 // Edit this file to re-label the entire site. Header, Footer, the homepage
 // and SEO defaults all read from here instead of hardcoding copy.
 export const SITE = {
-  name: 'John Doe',
-  role: 'Product design & frontend engineering',
-  email: 'johndoe@example.com',
-  tagline: 'I design and build interfaces that hold up under real use.',
+  name: 'Trương Công Quốc Thái',
+  role: 'AI Full-Stack Engineer',
+  email: 'truongthai.it@gmail.com',
+  tagline: 'AI Full-Stack Engineer chuyên về LLM Agents & RAG systems.',
   description:
-    'Portfolio of John Doe — product design and frontend engineering, with an emphasis on speed, clarity, and the details most people skip.',
-  status: 'Currently building at Studio Co · open to new work, Q3 2026',
+    'Portfolio của Trương Công Quốc Thái — AI Full-Stack Engineer chuyên về LLM Agents và hệ thống Retrieval-Augmented Generation (RAG).',
+  status: 'Đang tìm kiếm cơ hội việc làm tại TP. Hồ Chí Minh',
   social: [
-    { label: 'GitHub', href: 'https://github.com/your-username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
-    { label: 'X', href: 'https://x.com/your-username' },
+    { label: 'GitHub', href: 'https://github.com/quocthaj' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/truongcongquocthai-it/' },
   ],
   locale: 'en',
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Work', href: '/work' },
+  { label: 'Project', href: '/project' },
+  { label: 'Experience', href: '/experience' },
   { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/#contact' },
 ] as const;
