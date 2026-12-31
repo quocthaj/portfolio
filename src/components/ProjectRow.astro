@@ -1,15 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Translate from '@/components/Translate.astro';
 import { formatDate } from '@/utils/formatDate';
+import translations from '@/data/translations.json';
 
 interface Props {
   entry: CollectionEntry<'project'>;
 }
 
 const { entry } = Astro.props;
-const { title, summary, date, tags } = entry.data;
+const { date, tags } = entry.data;
 
 const stamp = formatDate(date, "compact");
+const key = entry.id as keyof typeof translations.vi.projects;
 ---
 
 <a
@@ -22,9 +25,11 @@ const stamp = formatDate(date, "compact");
     <span
       class="font-display text-ink group-hover:text-signal block truncate text-lg transition-colors"
     >
-      {title}
+      <Translate vi={translations.vi.projects[key].title} en={translations.en.projects[key].title} />
     </span>
-    <span class="text-ink-soft hidden truncate text-sm sm:block">{summary}</span>
+    <span class="text-ink-soft hidden truncate text-sm sm:block">
+      <Translate vi={translations.vi.projects[key].summary} en={translations.en.projects[key].summary} />
+    </span>
   </span>
 
   <span class="flex items-center gap-4">

@@ -1,36 +1,44 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Translate from '@/components/Translate.astro';
 import { SITE } from '@/site.config';
-
-const experiences = [
-  {
-    role: 'Cloud Engineer Intern',
-    company: 'First Cloud AI Journey - AWS Việt Nam',
-    location: 'Quận 1, TP. Hồ Chí Minh',
-    duration: '04/2026 – 08/2026',
-    description: 'Tham gia chương trình thực tập và đào tạo chuyên sâu về kiến trúc điện toán đám mây của AWS. Nghiên cứu và thiết kế hạ tầng serverless, triển khai hệ thống dịch thuật song ngữ sử dụng AWS Step Functions, AWS Lambda và tối ưu lưu trữ trên DynamoDB & S3.',
-  }
-];
+import translations from '@/data/translations.json';
 ---
 
 <BaseLayout title="Experience" description={`Kinh nghiệm thực tập của ${SITE.name}`}>
   <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
-    <p class="text-ink-soft mb-6 font-mono text-xs tracking-[0.2em] uppercase">Experience</p>
+    <p class="text-ink-soft mb-6 font-mono text-xs tracking-[0.2em] uppercase">
+      <Translate vi={translations.vi.experience.title} en={translations.en.experience.title} />
+    </p>
 
     <h1 class="font-display text-ink max-w-xl text-3xl font-medium sm:text-4xl">
-      Kinh nghiệm làm việc.
+      <Translate vi={translations.vi.experience.header} en={translations.en.experience.header} />
     </h1>
 
     <div class="mt-12 space-y-10">
-      {experiences.map((exp) => (
-        <div class="border-line relative border-l pl-6">
-          <div class="bg-signal absolute -left-1.5 top-1.5 h-3 w-3 rounded-full"></div>
-          <p class="text-ink-soft font-mono text-xs">{exp.duration}</p>
-          <h2 class="text-ink text-lg font-medium mt-1">{exp.role}</h2>
-          <p class="text-ink-soft text-sm font-medium">{exp.company} — <span class="text-xs italic">{exp.location}</span></p>
-          <p class="text-ink-soft mt-3 text-sm max-w-xl">{exp.description}</p>
-        </div>
-      ))}
+      {translations.vi.experience.experiences.map((exp, index) => {
+        const enExp = translations.en.experience.experiences[index];
+        return (
+          <div class="border-line relative border-l pl-6">
+            <div class="bg-signal absolute -left-1.5 top-1.5 h-3 w-3 rounded-full"></div>
+            <p class="text-ink-soft font-mono text-xs">
+              <Translate vi={exp.duration} en={enExp.duration} />
+            </p>
+            <h2 class="text-ink text-lg font-medium mt-1">
+              <Translate vi={exp.role} en={enExp.role} />
+            </h2>
+            <p class="text-ink-soft text-sm font-medium">
+              <Translate vi={exp.company} en={enExp.company} /> —{' '}
+              <span class="text-xs italic">
+                <Translate vi={exp.location} en={enExp.location} />
+              </span>
+            </p>
+            <p class="text-ink-soft mt-3 text-sm max-w-xl">
+              <Translate vi={exp.description} en={enExp.description} />
+            </p>
+          </div>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>

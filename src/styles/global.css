@@ -48,7 +48,7 @@
      font-mono utility classes. */
   --font-display: var(--ff-sans), sans-serif;
   --font-body: var(--ff-sans), sans-serif;
-  --font-mono: var(--ff-mono);
+  --font-mono: var(--ff-sans), sans-serif;
 }
 
 @layer base {
@@ -87,6 +87,17 @@
     ::view-transition-new(*) {
       animation: none !important;
     }
+  }
+
+  /* Language translation visibility rules */
+  html[data-lang="vi"] [data-translate-en] {
+    display: none !important;
+  }
+  html[data-lang="en"] [data-translate-vi] {
+    display: none !important;
+  }
+  html:not([data-lang]) [data-translate-en] {
+    display: none !important;
   }
 }
 

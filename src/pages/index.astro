@@ -4,7 +4,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
 import ProjectRow from '@/components/ProjectRow.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
+import Translate from '@/components/Translate.astro';
 import { SITE } from '@/site.config';
+import translations from '@/data/translations.json';
 
 const allProjects = await getCollection('project', ({ data }) => !data.draft);
 const sorted = [...allProjects].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -13,29 +15,41 @@ const rest = sorted.filter((entry) => !entry.data.featured);
 const selected = [...featured, ...rest].slice(0, 5);
 ---
 
-<BaseLayout title={SITE.name}>
+<BaseLayout title={translations.vi.siteName}>
   <section class="mx-auto max-w-3xl px-6 pt-16 pb-20 sm:pt-24">
     <p class="text-ink-soft mb-6 inline-flex items-center gap-2 font-mono text-xs">
       <span class="bg-signal h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-      {SITE.status}
+      <Translate vi={translations.vi.siteStatus} en={translations.en.siteStatus} />
     </p>
 
-    <h1 class="font-display text-ink max-w-2xl text-4xl leading-[1.1] font-medium sm:text-5xl">
-      {SITE.tagline}
-    </h1>
+    <Translate
+      tag="h1"
+      class="font-display text-ink max-w-2xl text-4xl leading-[1.1] font-medium sm:text-5xl"
+      vi={translations.vi.siteTagline}
+      en={translations.en.siteTagline}
+    />
 
     <p class="text-ink-soft mt-6 max-w-md">
-      {SITE.role} — based on the projects below, not a list of buzzwords.
+      <Translate vi={translations.vi.siteRole} en={translations.en.siteRole} />
+      <Translate vi={translations.vi.index.roleText} en={translations.en.index.roleText} />
     </p>
 
     <div class="mt-8 flex flex-wrap items-center gap-3">
-      <Button href="/project" variant="solid">View the projects →</Button>
-      <Button href="#contact" variant="ghost">Say hello</Button>
+      <Button href="/project" variant="solid">
+        <Translate vi={translations.vi.index.viewProjects} en={translations.en.index.viewProjects} />
+      </Button>
+      <Button href="#contact" variant="ghost">
+        <Translate vi={translations.vi.index.sayHello} en={translations.en.index.sayHello} />
+      </Button>
     </div>
   </section>
 
   <section id="project" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="Selected projects" count={allProjects.length} />
+    <SectionHeading
+      eyebrowVi={translations.vi.index.selectedProjects}
+      eyebrowEn={translations.en.index.selectedProjects}
+      count={allProjects.length}
+    />
     <div>
       {selected.map((entry) => <ProjectRow entry={entry} />)}
     </div>
@@ -46,7 +60,10 @@ const selected = [...featured, ...rest].slice(0, 5);
             href="/project"
             class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
           >
-            View all {allProjects.length} projects →
+            <Translate
+              vi={translations.vi.index.viewAllProjects.replace('{count}', String(allProjects.length))}
+              en={translations.en.index.viewAllProjects.replace('{count}', String(allProjects.length))}
+            />
           </a>
         </div>
       )
@@ -54,19 +71,25 @@ const selected = [...featured, ...rest].slice(0, 5);
   </section>
 
   <section id="about" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="About" />
+    <SectionHeading
+      eyebrowVi={translations.vi.nav.about}
+      eyebrowEn={translations.en.nav.about}
+    />
     <p class="text-ink-soft max-w-xl">
-      {SITE.description}
+      <Translate vi={translations.vi.siteDescription} en={translations.en.siteDescription} />
     </p>
     <a href="/about" class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
-      More about how I work →
+      <Translate vi={translations.vi.index.moreAboutMe} en={translations.en.index.moreAboutMe} />
     </a>
   </section>
 
   <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
-    <SectionHeading eyebrow="Let's talk" />
+    <SectionHeading
+      eyebrowVi={translations.vi.index.letsTalk}
+      eyebrowEn={translations.en.index.letsTalk}
+    />
     <p class="font-display text-ink max-w-lg text-2xl sm:text-3xl">
-      Have something worth building?
+      <Translate vi={translations.vi.index.worthBuilding} en={translations.en.index.worthBuilding} />
     </p>
     <a
       href={`mailto:${SITE.email}`}

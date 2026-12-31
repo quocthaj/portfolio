@@ -1,0 +1,196 @@
+{
+  "vi": {
+    "siteName": "Trương Công Quốc Thái",
+    "siteRole": "AI Full-Stack Engineer",
+    "siteTagline": "AI Full-Stack Engineer chuyên về LLM Agents & RAG systems.",
+    "siteStatus": "Đang tìm kiếm cơ hội việc làm tại TP. Hồ Chí Minh",
+    "siteDescription": "Portfolio của Trương Công Quốc Thái — AI Full-Stack Engineer chuyên về LLM Agents và hệ thống Retrieval-Augmented Generation (RAG).",
+    "nav": {
+      "project": "Dự án",
+      "experience": "Kinh nghiệm",
+      "about": "Giới thiệu",
+      "blog": "Blog",
+      "contact": "Liên hệ"
+    },
+    "index": {
+      "roleText": "— dựa trên các dự án bên dưới, không phải một danh sách từ khóa.",
+      "viewProjects": "Xem các dự án →",
+      "sayHello": "Liên hệ",
+      "selectedProjects": "Dự án tiêu biểu",
+      "viewAllProjects": "Xem tất cả {count} dự án →",
+      "moreAboutMe": "Tìm hiểu thêm về tôi →",
+      "letsTalk": "Hãy cùng trò chuyện",
+      "worthBuilding": "Bạn có ý tưởng dự án thú vị?"
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "role": "AI Engineer Intern | Full-Stack",
+      "description1": "Sinh viên năm cuối ngành Trí tuệ nhân tạo, đang tìm cơ hội thực tập/fresher AI Engineer. Tôi tự học và xây dựng 2 dự án cá nhân end-to-end xoay quanh <strong>LLM Agent</strong> và <strong>Retrieval-Augmented Generation</strong> — một RAG agent tra cứu pháp luật tiếng Việt (LangGraph, CRAG, hybrid search BM25 + vector), và một nền tảng đọc học thuật song ngữ chạy serverless trên AWS (Lambda, Step Functions, Qdrant).",
+      "description2": "Tôi có thói quen không tin vào con số cho đến khi tự kiểm chứng lại — trong quá trình làm 2 project này, tôi đã tự phát hiện và sửa nhiều lỗi logic ẩn trong chính pipeline mình viết ra (một bộ lọc chưa từng hoạt động vì thiếu 1 trường dữ liệu, một cơ chế kiểm tra luôn báo sai khi API lỗi) chỉ bằng cách kiên trì đối chiếu lại số liệu benchmark thay vì tin vào việc \"code chạy không lỗi\".",
+      "skills": "Kỹ năng & Công cụ",
+      "education": "Học vấn",
+      "major": "Chuyên ngành: Trí tuệ nhân tạo (Artificial Intelligence)",
+      "roleCloud": "Vai trò: Cloud Engineer",
+      "certificates": "Chứng chỉ",
+      "hust": "Trường Đại học Công nghệ TP.HCM (HUTECH)"
+    },
+    "experience": {
+      "title": "Kinh nghiệm",
+      "header": "Kinh nghiệm làm việc.",
+      "experiences": [
+        {
+          "role": "Cloud Engineer Intern",
+          "company": "First Cloud AI Journey - AWS Việt Nam",
+          "location": "Quận 1, TP. Hồ Chí Minh",
+          "duration": "04/2026 – 08/2026",
+          "description": "Tham gia chương trình thực tập và đào tạo chuyên sâu về kiến trúc điện toán đám mây của AWS. Nghiên cứu và thiết kế hạ tầng serverless, triển khai hệ thống dịch thuật song ngữ sử dụng AWS Step Functions, AWS Lambda và tối ưu lưu trữ trên DynamoDB & S3."
+        }
+      ]
+    },
+    "blog": {
+      "allPosts": "← Tất cả bài viết",
+      "published": "Ngày đăng — ",
+      "tags": "Tags — "
+    },
+    "project": {
+      "allProjects": "← Tất cả dự án",
+      "role": "Vai trò — ",
+      "date": "Ngày — ",
+      "stack": "Công nghệ — ",
+      "visitLive": "Ghé thăm trang →",
+      "viewSource": "Xem mã nguồn"
+    },
+    "common": {
+      "backHome": "← Quay lại trang chủ",
+      "backToBlog": "← Quay lại trang Blog",
+      "backToProject": "← Quay lại trang Dự án",
+      "pageNotFound": "Trang không tồn tại.",
+      "subtext404": "Liên kết có thể bị hỏng hoặc trang đã được di chuyển.",
+      "getInTouch": "Liên hệ với tôi"
+    },
+    "projects": {
+      "vietnamese-legal-compliance": {
+        "title": "Vietnamese Legal Compliance Agent",
+        "summary": "Hệ thống Agentic RAG tự sửa lỗi (CRAG + Self-Reflection) giúp truy xuất và giải nghĩa các văn bản pháp luật Việt Nam.",
+        "role": "AI Engineer",
+        "content": "<p>Hệ thống Agentic RAG giúp truy xuất và giải nghĩa các văn bản pháp luật Việt Nam, tự động xử lý các tài liệu pháp lý định dạng PDF và trích xuất chi tiết theo từng Điều luật.</p><h3>Điểm nổi bật kỹ thuật:</h3><ul><li><strong>Quy trình Agentic với LangGraph</strong>: Thiết kế luồng xử lý tự sửa lỗi (CRAG + Self-Reflection/Judge node) giúp giảm thiểu hiện tượng ảo tưởng của LLM và bắt buộc trích dẫn nguồn chính xác theo định dạng luật (Tên Luật - Điều X - Khoản Y).</li><li><strong>Tìm kiếm kết hợp (Hybrid Search)</strong>: Kết hợp giữa thuật toán BM25 (phân tách từ tiếng Việt qua Underthesea) và tìm kiếm ngữ nghĩa (Qdrant), giúp cải thiện độ chính xác truy xuất thêm 20% so với chỉ tìm kiếm vector trên bộ benchmark 30 câu hỏi thực tế.</li><li><strong>Pipeline nạp dữ liệu tự động</strong>: Parse file PDF, trích xuất siêu dữ liệu và đồng bộ hóa tức thì giữa PostgreSQL, chỉ mục BM25 và Qdrant.</li><li><strong>Bộ nhớ hội thoại</strong>: Tích hợp Redis quản lý bộ nhớ hội thoại dạng sliding window, hỗ trợ tối đa 10 lượt hội thoại ngữ cảnh liên tiếp.</li><li><strong>Giao diện & API</strong>: Xây dựng backend FastAPI và giao diện Streamlit hỗ trợ lọc thông tin theo metadata và hiển thị nguồn trích dẫn trực quan.</li></ul>"
+      },
+      "luminary-scholar": {
+        "title": "Luminary Scholar",
+        "summary": "Nền tảng đọc học thuật song ngữ (Anh-Việt) không máy chủ chạy trên AWS, tích hợp RAG Agent và Qdrant.",
+        "role": "Full-Stack Engineer",
+        "content": "<p>Luminary Scholar là một nền tảng đọc học thuật song ngữ (EN↔VI) chạy trên kiến trúc Serverless của AWS (Lambda, Step Functions, API Gateway, DynamoDB, S3) và được triển khai tự động qua AWS CDK (Infrastructure-as-Code).</p><h3>Điểm nổi bật kỹ thuật:</h3><ul><li><strong>Pipeline xử lý tài liệu 4 bước</strong>: Sử dụng AWS Step Functions chạy không đồng bộ (extract → parallel translate/LaTeX → merge → vector ingest), trích xuất và bảo toàn các công thức toán học LaTeX để hiển thị qua KaTeX. Sử dụng Groq Llama-3.3-70B làm dịch giả chính và Gemini 2.5 Flash làm cơ chế dự phòng.</li><li><strong>Hệ thống Agentic RAG</strong>: Điều hướng đa công cụ động thông qua Gemini Function Calling (tìm kiếm vector, truy xuất đoạn văn liền kề, tra cứu tóm tắt điều hành, tìm kiếm bài báo trên Semantic Scholar/OpenAlex), được hỗ trợ bởi vector embeddings Nomic (768 chiều) trên Qdrant Cloud.</li><li><strong>Kiến trúc Polling không đồng bộ</strong>: Sử dụng DynamoDB Locking (ConditionExpression) để vượt qua giới hạn timeout 29s của API Gateway. Quá trình xử lý nền hoàn tất trong ~35 giây trong khi API ban đầu phản hồi lập tức trong &lt;100ms.</li><li><strong>Đầu ra có cấu trúc</strong>: Tạo câu hỏi, flashcard và sơ đồ tư duy Mermaid.js với cơ chế tự sửa lỗi và kiểm tra tính hợp lệ của cấu trúc JSON/Mermaid.</li><li><strong>Kiểm thử</strong>: Duy trì 126 bài kiểm tra tự động (50 Playwright E2E + 76 Jest unit) bao phủ toàn bộ 7 mô-đun tính năng.</li></ul>"
+      },
+      "financial-life-insight": {
+        "title": "Financial Life Insight & Engagement Engine",
+        "summary": "Động cơ Fintech kết hợp tính toán logic xác định và LLM để cung cấp phân tích tài chính không bị ảo tưởng số liệu.",
+        "role": "AI Engineer",
+        "content": "<p>Dự án Hackathon đạt giải trong chương trình Agentic AI Build Week. Động cơ Fintech kết hợp tính toán logic xác định và ngôn ngữ sinh ra bởi LLM, đảm bảo số liệu tài chính được tính toán hoàn toàn bằng code logic để loại bỏ nguy cơ ảo tưởng số liệu (hallucination).</p><h3>Điểm nổi bật kỹ thuật:</h3><ul><li><strong>Tích hợp mô hình & Cơ chế an toàn</strong>: Tích hợp Google Gemini 2.5 Flash (có Groq Llama 3.3 dự phòng) bị giới hạn chỉ được chọn các hành động tư vấn đã duyệt trước, kết hợp với Safety & Policy Engine thực thi 21 quy tắc regex để ngăn chặn các ngôn ngữ vi phạm quy định tư vấn tài chính.</li><li><strong>Trích xuất thông tin thông minh</strong>: Thiết lập Fact & Pattern Engine phân tích các giao dịch thực tế để trích xuất các insight tài chính có bằng chứng rõ ràng (ví dụ: phát hiện chi tiêu tăng vọt 91%, số dư nhàn rỗi).</li><li><strong>Kiểm thử</strong>: Xác minh chất lượng với 13 bài test tự động (Pytest) và chạy thử nghiệm thành công trên cả môi trường offline (mock) lẫn live Gemini API.</li></ul>"
+      }
+    },
+    "blogs": {
+      "bai-viet-dau-tien": {
+        "title": "Chào thế giới! Đây là bài viết đầu tiên của tôi",
+        "summary": "Giới thiệu về blog cá nhân của tôi và những chủ đề tôi sẽ chia sẻ sắp tới.",
+        "content": "<p>Chào mọi người, đây là blog cá nhân của tôi.</p><p>Trong blog này, tôi sẽ chia sẻ về:</p><ul><li>Các dự án lập trình tôi đang thực hiện.</li><li>Trải nghiệm và bài học kỹ thuật khi làm việc với các công nghệ như Astro, React, Node.js, Cloud,...</li><li>Các chủ đề thú vị khác về lập trình.</li></ul><p>Cảm ơn bạn đã ghé thăm!</p>"
+      }
+    }
+  },
+  "en": {
+    "siteName": "Truong Cong Quoc Thai",
+    "siteRole": "AI Full-Stack Engineer",
+    "siteTagline": "AI Full-Stack Engineer specializing in LLM Agents & RAG systems.",
+    "siteStatus": "Looking for job opportunities in Ho Chi Minh City",
+    "siteDescription": "Portfolio of Truong Cong Quoc Thai — AI Full-Stack Engineer specializing in LLM Agents and Retrieval-Augmented Generation (RAG) systems.",
+    "nav": {
+      "project": "Projects",
+      "experience": "Experience",
+      "about": "About",
+      "blog": "Blog",
+      "contact": "Contact"
+    },
+    "index": {
+      "roleText": "— based on the projects below, not a list of buzzwords.",
+      "viewProjects": "View the projects →",
+      "sayHello": "Say hello",
+      "selectedProjects": "Selected projects",
+      "viewAllProjects": "View all {count} projects →",
+      "moreAboutMe": "More about how I work →",
+      "letsTalk": "Let's talk",
+      "worthBuilding": "Have something worth building?"
+    },
+    "about": {
+      "title": "About",
+      "role": "AI Engineer Intern | Full-Stack",
+      "description1": "Final-year Artificial Intelligence student seeking AI Engineer Internship/Fresher opportunities. I have self-taught and built 2 end-to-end personal projects focusing on <strong>LLM Agents</strong> and <strong>Retrieval-Augmented Generation</strong> — a Vietnamese legal compliance RAG agent (LangGraph, CRAG, hybrid search BM25 + vector), and a serverless bilingual academic reading platform on AWS (Lambda, Step Functions, Qdrant).",
+      "description2": "I make it a habit not to trust numbers until I verify them myself — while building these 2 projects, I uncovered and fixed subtle pipeline logic bugs (a filter that never triggered due to a missing data field, a validation check that falsely flagged errors during API timeouts) simply by rigorously auditing benchmark metrics rather than assuming \"the code runs without errors\".",
+      "skills": "Skills & Tools",
+      "education": "Education",
+      "major": "Major: Artificial Intelligence",
+      "roleCloud": "Role: Cloud Engineer",
+      "certificates": "Certificates",
+      "hust": "Ho Chi Minh City University of Technology (HUTECH)"
+    },
+    "experience": {
+      "title": "Experience",
+      "header": "Work Experience.",
+      "experiences": [
+        {
+          "role": "Cloud Engineer Intern",
+          "company": "First Cloud AI Journey - AWS Vietnam",
+          "location": "District 1, Ho Chi Minh City",
+          "duration": "04/2026 – 08/2026",
+          "description": "Participated in an internship and intensive training program on AWS cloud computing architecture. Researched and designed serverless infrastructure, implemented a bilingual translation system using AWS Step Functions, AWS Lambda, and optimized storage on DynamoDB & S3."
+        }
+      ]
+    },
+    "blog": {
+      "allPosts": "← All posts",
+      "published": "Published — ",
+      "tags": "Tags — "
+    },
+    "project": {
+      "allProjects": "← All projects",
+      "role": "Role — ",
+      "date": "Date — ",
+      "stack": "Stack — ",
+      "visitLive": "Visit live →",
+      "viewSource": "View source"
+    },
+    "common": {
+      "backHome": "← Back home",
+      "backToBlog": "← Back to Blog",
+      "backToProject": "← Back to Projects",
+      "pageNotFound": "This page doesn't exist.",
+      "subtext404": "The link might be broken, or the page may have moved.",
+      "getInTouch": "Get in touch"
+    },
+    "projects": {
+      "vietnamese-legal-compliance": {
+        "title": "Vietnamese Legal Compliance Agent",
+        "summary": "Self-correcting Agentic RAG system (CRAG + Self-Reflection) to retrieve and interpret Vietnamese legal documents.",
+        "role": "AI Engineer",
+        "content": "<p>An Agentic RAG system that retrieves and interprets Vietnamese legal documents, automatically processing legal PDF documents and extracting details section by section.</p><h3>Technical Highlights:</h3><ul><li><strong>Agentic Workflow with LangGraph</strong>: Designed a self-correcting processing flow (CRAG + Self-Reflection/Judge node) to minimize LLM hallucinations and enforce precise source citations in legal format (Law Name - Article X - Clause Y).</li><li><strong>Hybrid Search</strong>: Combined the BM25 algorithm (Vietnamese word tokenization via Underthesea) and semantic search (Qdrant), improving retrieval accuracy by 20% compared to vector search alone on a benchmark of 30 practical questions.</li><li><strong>Automatic Ingestion Pipeline</strong>: Parses PDF files, extracts metadata, and instantly synchronizes between PostgreSQL, BM25 index, and Qdrant.</li><li><strong>Conversation Memory</strong>: Integrated Redis to manage conversation memory in a sliding window format, supporting up to 10 consecutive context turns.</li><li><strong>Interface & API</strong>: Built a FastAPI backend and a Streamlit UI supporting metadata filtering and visual source citation display.</li></ul>"
+      },
+      "luminary-scholar": {
+        "title": "Luminary Scholar",
+        "summary": "Serverless bilingual (English-Vietnamese) academic reading platform running on AWS, integrated with RAG Agent and Qdrant.",
+        "role": "Full-Stack Engineer",
+        "content": "<p>Luminary Scholar is a serverless bilingual (EN↔VI) academic reading platform running on AWS serverless architecture (Lambda, Step Functions, API Gateway, DynamoDB, S3) and automatically deployed via AWS CDK (Infrastructure-as-Code).</p><h3>Technical Highlights:</h3><ul><li><strong>4-Step Document Processing Pipeline</strong>: Uses AWS Step Functions running asynchronously (extract → parallel translate/LaTeX → merge → vector ingest) to extract and preserve LaTeX mathematical formulas for display via KaTeX. Uses Groq Llama-3.3-70B as primary translator and Gemini 2.5 Flash as backup.</li><li><strong>Agentic RAG System</strong>: Dynamic multi-tool navigation via Gemini Function Calling (vector search, adjacent segment retrieval, executive summary lookup, Semantic Scholar/OpenAlex paper search), powered by Nomic vector embeddings (768 dimensions) on Qdrant Cloud.</li><li><strong>Asynchronous Polling Architecture</strong>: Uses DynamoDB Locking (ConditionExpression) to bypass API Gateway's 29s timeout limit. Background processing completes in ~35 seconds while the initial API responds instantly in &lt;100ms.</li><li><strong>Structured Output</strong>: Generates questions, flashcards, and Mermaid.js mind maps with self-correction and validation of JSON/Mermaid structure validity.</li><li><strong>Testing</strong>: Maintains 126 automated tests (50 Playwright E2E + 76 Jest unit) covering all 7 feature modules.</li></ul>"
+      },
+      "financial-life-insight": {
+        "title": "Financial Life Insight & Engagement Engine",
+        "summary": "Fintech engine combining deterministic logic calculations and LLM to provide hallucination-free financial analysis.",
+        "role": "AI Engineer",
+        "content": "<p>An award-winning Hackathon project from Agentic AI Build Week. A Fintech engine combining deterministic logic calculations and language generated by LLM, ensuring financial figures are computed entirely via code logic to eliminate the risk of hallucination.</p><h3>Technical Highlights:</h3><ul><li><strong>Model Integration & Safety Mechanisms</strong>: Integrates Google Gemini 2.5 Flash (with Groq Llama 3.3 backup) restricted to pre-approved consulting actions, combined with a Safety & Policy Engine enforcing 21 regex rules to prevent languages violating financial consulting regulations.</li><li><strong>Smart Info Extraction</strong>: Establishes a Fact & Pattern Engine to analyze actual transactions to extract clear evidenced financial insights (e.g., detecting a 91% surge in spending, idle balance).</li><li><strong>Testing</strong>: Verified quality with 13 automated tests (Pytest) and successfully ran trials on both offline (mock) and live Gemini API environments.</li></ul>"
+      }
+    },
+    "blogs": {
+      "bai-viet-dau-tien": {
+        "title": "Hello world! This is my first blog post",
+        "summary": "An introduction to my personal blog and the topics I will share in the future.",
+        "content": "<p>Hello everyone, this is my personal blog.</p><p>In this blog, I will share about:</p><ul><li>Programming projects I am working on.</li><li>Experiences and technical lessons learned from working with technologies like Astro, React, Node.js, Cloud, etc.</li><li>Other interesting programming topics.</li></ul><p>Thank you for visiting!</p>"
+      }
+    }
+  }
+}

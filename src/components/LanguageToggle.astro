@@ -1,0 +1,41 @@
+---
+---
+<button
+  type="button"
+  data-lang-toggle
+  aria-label="Switch language"
+  class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 px-3 shrink-0 items-center justify-center rounded-full border text-[11px] font-mono font-medium transition-colors cursor-pointer"
+>
+  <span class="lang-option-vi transition-colors">VI</span>
+  <span class="text-line/40 mx-1">/</span>
+  <span class="lang-option-en transition-colors">EN</span>
+</button>
+
+<style>
+  :global(html[data-lang="vi"]) .lang-option-vi {
+    color: var(--color-signal);
+    font-weight: 700;
+  }
+  :global(html[data-lang="en"]) .lang-option-en {
+    color: var(--color-signal);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  function initLangToggle() {
+    const button = document.querySelector<HTMLButtonElement>('[data-lang-toggle]');
+    if (!button || button.dataset.bound) return;
+    button.dataset.bound = 'true';
+
+    button.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-lang') || 'vi';
+      const next = current === 'vi' ? 'en' : 'vi';
+      document.documentElement.setAttribute('data-lang', next);
+      document.documentElement.setAttribute('lang', next);
+      localStorage.setItem('lang', next);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initLangToggle);
+</script>

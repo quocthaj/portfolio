@@ -1,0 +1,11 @@
+---
+interface Props {
+  vi: string;
+  en: string;
+  tag?: 'span' | 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'a' | 'li' | 'dt' | 'dd';
+  class?: string;
+  [key: string]: any;
+}
+const { vi, en, tag: Tag = 'span', class: className, ...rest } = Astro.props;
+---
+<Tag data-translate-vi class={className} set:html={vi} {...rest} /><Tag data-translate-en class={className} set:html={en} {...rest} />

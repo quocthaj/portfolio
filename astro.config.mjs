@@ -31,12 +31,5 @@ export default defineConfig({
       weights: ['400', '500', '600', '700'],
       subsets: ['latin', 'vietnamese'],
     },
-    {
-      provider: fontProviders.google(),
-      name: 'Space Mono',
-      cssVariable: '--ff-mono',
-      weights: ['400', '700'],
-      subsets: ['latin'],
-    },
   ],
 });

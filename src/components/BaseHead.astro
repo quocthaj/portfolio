@@ -60,7 +60,23 @@ const socialImage = new URL(image || '/og-image.png', Astro.site);
 
 {/* Fonts API (Astro 5.x+)*/}
 <Font cssVariable="--ff-sans" preload />
-<Font cssVariable="--ff-mono" />
+
+{/* Language Boot Script */}
+<script is:inline>
+    // Runs before first paint to avoid a flash of the wrong language.
+    (function () {
+    const storedLang = localStorage.getItem('lang');
+    const lang = storedLang ?? 'vi';
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    })();
+    document.addEventListener('astro:after-swap', () => {
+        const storedLang = localStorage.getItem('lang');
+        const lang = storedLang ?? 'vi';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+    });
+</script>
 
 {/* Theme Toggle Script */}
 <script is:inline>

@@ -1,8 +1,10 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
+import Translate from '@/components/Translate.astro';
 import { formatDate } from '@/utils/formatDate';
+import translations from '@/data/translations.json';
 
 export async function getStaticPaths() {
   const entries = await getCollection('project', ({ data }) => !data.draft);
@@ -17,8 +19,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, role, date, tags, url, repo } = entry.data;
-const { Content } = await render(entry);
+const { title, summary, date, tags, url, repo } = entry.data;
 
 const formattedDate = formatDate(date);
 ---
@@ -26,22 +27,30 @@ const formattedDate = formatDate(date);
 <BaseLayout title={title} description={summary}>
   <article class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
     <a href="/project" class="text-ink-soft hover:text-signal font-mono text-xs transition-colors">
-      ← All projects
+      <Translate vi={translations.vi.project.allProjects} en={translations.en.project.allProjects} />
     </a>
 
     <h1 class="font-display text-ink mt-6 max-w-2xl text-3xl font-medium sm:text-4xl">
-      {title}
+      <Translate vi={translations.vi.projects[entry.id as keyof typeof translations.vi.projects].title} en={translations.en.projects[entry.id as keyof typeof translations.en.projects].title} />
     </h1>
 
     <dl
       class="border-line text-ink-soft mt-6 flex flex-wrap gap-x-8 gap-y-2 border-y py-4 font-mono text-xs"
     >
-      <div><dt class="inline">Role —</dt><dd class="inline">{role}</dd></div>
-      <div><dt class="inline">Date —</dt><dd class="inline">{formattedDate}</dd></div>
+      <div>
+        <dt class="inline"><Translate vi={translations.vi.project.role} en={translations.en.project.role} /></dt>
+        <dd class="inline">
+          <Translate vi={translations.vi.projects[entry.id as keyof typeof translations.vi.projects].role} en={translations.en.projects[entry.id as keyof typeof translations.en.projects].role} />
+        </dd>
+      </div>
+      <div>
+        <dt class="inline"><Translate vi={translations.vi.project.date} en={translations.en.project.date} /></dt>
+        <dd class="inline">{formattedDate}</dd>
+      </div>
       {
         tags.length > 0 && (
           <div>
-            <dt class="inline">Stack — </dt>
+            <dt class="inline"><Translate vi={translations.vi.project.stack} en={translations.en.project.stack} /></dt>
             <dd class="inline">{tags.join(', ')}</dd>
           </div>
         )
@@ -49,21 +58,21 @@ const formattedDate = formatDate(date);
     </dl>
 
     <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
-      <Content />
+      <Translate vi={translations.vi.projects[entry.id as keyof typeof translations.vi.projects].content} en={translations.en.projects[entry.id as keyof typeof translations.en.projects].content} />
     </div>
 
     <div class="mt-10 flex flex-wrap gap-3">
       {
         url && (
           <Button href={url} variant="solid">
-            Visit live →
+            <Translate vi={translations.vi.project.visitLive} en={translations.en.project.visitLive} />
           </Button>
         )
       }
       {
         repo && (
           <Button href={repo} variant="ghost">
-            View source
+            <Translate vi={translations.vi.project.viewSource} en={translations.en.project.viewSource} />
           </Button>
         )
       }

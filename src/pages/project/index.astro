@@ -14,7 +14,7 @@ const allProjects = (await getCollection('project', ({ data }) => !data.draft)).
   description="Selected projects in AI engineering and full-stack development."
 >
   <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
-    <SectionHeading eyebrow="All projects" count={allProjects.length} />
+    <SectionHeading eyebrowVi="Tất cả dự án" eyebrowEn="All projects" count={allProjects.length} />
     <div>
       {allProjects.map((entry) => <ProjectRow entry={entry} />)}
     </div>
