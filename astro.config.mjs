@@ -2,13 +2,11 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-
-// Replace with your production URL after deploying to Vercel / Netlify.
-// It powers the sitemap and the canonical / Open Graph URLs in BaseLayout.
-const SITE_URL = 'https://astro-starter-portfolio.vercel.app';
+import { SITE } from './src/site.config.ts';
 
 export default defineConfig({
-  site: SITE_URL,
+  // The domain is set in src/site.config.ts.
+  site: SITE.url,
 
   integrations: [sitemap()],
 

@@ -1,10 +1,10 @@
 {
   "vi": {
     "siteName": "Trương Công Quốc Thái",
-    "siteRole": "AI Full-Stack Engineer",
-    "siteTagline": "AI Full-Stack Engineer chuyên về LLM Agents & RAG systems.",
+    "siteRole": "AI Engineer",
+    "siteTagline": "AI Engineer chuyên về LLM Agents & RAG systems.",
     "siteStatus": "Đang tìm kiếm cơ hội việc làm tại TP. Hồ Chí Minh",
-    "siteDescription": "Portfolio của Trương Công Quốc Thái — AI Full-Stack Engineer chuyên về LLM Agents và hệ thống Retrieval-Augmented Generation (RAG).",
+    "siteDescription": "Portfolio của Trương Công Quốc Thái — AI Engineer chuyên về LLM Agents và hệ thống Retrieval-Augmented Generation (RAG).",
     "nav": {
       "project": "Dự án",
       "experience": "Kinh nghiệm",
@@ -24,7 +24,7 @@
     },
     "about": {
       "title": "Giới thiệu",
-      "role": "AI Engineer Intern | Full-Stack",
+      "role": "AI Engineer",
       "description1": "Sinh viên năm cuối ngành Trí tuệ nhân tạo, đang tìm cơ hội thực tập/fresher AI Engineer. Tôi tự học và xây dựng 2 dự án cá nhân end-to-end xoay quanh <strong>LLM Agent</strong> và <strong>Retrieval-Augmented Generation</strong> — một RAG agent tra cứu pháp luật tiếng Việt (LangGraph, CRAG, hybrid search BM25 + vector), và một nền tảng đọc học thuật song ngữ chạy serverless trên AWS (Lambda, Step Functions, Qdrant).",
       "description2": "Tôi có thói quen không tin vào con số cho đến khi tự kiểm chứng lại — trong quá trình làm 2 project này, tôi đã tự phát hiện và sửa nhiều lỗi logic ẩn trong chính pipeline mình viết ra (một bộ lọc chưa từng hoạt động vì thiếu 1 trường dữ liệu, một cơ chế kiểm tra luôn báo sai khi API lỗi) chỉ bằng cách kiên trì đối chiếu lại số liệu benchmark thay vì tin vào việc \"code chạy không lỗi\".",
       "skills": "Kỹ năng & Công cụ",
@@ -98,10 +98,10 @@
   },
   "en": {
     "siteName": "Truong Cong Quoc Thai",
-    "siteRole": "AI Full-Stack Engineer",
-    "siteTagline": "AI Full-Stack Engineer specializing in LLM Agents & RAG systems.",
+    "siteRole": "AI Engineer",
+    "siteTagline": "AI Engineer specializing in LLM Agents & RAG systems.",
     "siteStatus": "Looking for job opportunities in Ho Chi Minh City",
-    "siteDescription": "Portfolio of Truong Cong Quoc Thai — AI Full-Stack Engineer specializing in LLM Agents and Retrieval-Augmented Generation (RAG) systems.",
+    "siteDescription": "Portfolio of Truong Cong Quoc Thai — AI Engineer specializing in LLM Agents and Retrieval-Augmented Generation (RAG) systems.",
     "nav": {
       "project": "Projects",
       "experience": "Experience",
@@ -121,7 +121,7 @@
     },
     "about": {
       "title": "About",
-      "role": "AI Engineer Intern | Full-Stack",
+      "role": "AI Engineer",
       "description1": "Final-year Artificial Intelligence student seeking AI Engineer Internship/Fresher opportunities. I have self-taught and built 2 end-to-end personal projects focusing on <strong>LLM Agents</strong> and <strong>Retrieval-Augmented Generation</strong> — a Vietnamese legal compliance RAG agent (LangGraph, CRAG, hybrid search BM25 + vector), and a serverless bilingual academic reading platform on AWS (Lambda, Step Functions, Qdrant).",
       "description2": "I make it a habit not to trust numbers until I verify them myself — while building these 2 projects, I uncovered and fixed subtle pipeline logic bugs (a filter that never triggered due to a missing data field, a validation check that falsely flagged errors during API timeouts) simply by rigorously auditing benchmark metrics rather than assuming \"the code runs without errors\".",
       "skills": "Skills & Tools",

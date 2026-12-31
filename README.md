@@ -1,130 +1,68 @@
-<div align="center">
+# Truong Cong Quoc Thai · AI Engineer
 
-# Portfolio Starter
+Source of my personal portfolio: projects, experience and background, in Vietnamese and English.
+I work on LLM agents and Retrieval-Augmented Generation (RAG) systems.
 
-A minimal, professional portfolio template for **Astro**. Built for people who want
-something that looks intentional on day one, without a component library you didn't ask for.
+[GitHub](https://github.com/quocthaj) · [LinkedIn](https://www.linkedin.com/in/truongcongquocthai-it/) · [Email](mailto:truongthai.it@gmail.com)
 
-[**Live Demo**](https://astro-starter-portfolio.vercel.app) · [Report an issue](https://github.com/BracoZS/astro-starter-portfolio/issues)
+![Portfolio preview](./public/og-image.png)
 
-</div>
+## Stack
 
-<br />
+- Astro 7, static output
+- TypeScript in strict mode
+- Tailwind CSS v4 with the typography plugin
+- Astro Content Collections, validated with Zod
+- Vietnamese/English toggle, light and dark mode
 
-<div align="center">
-  <img src="./public/og-image.png" alt="Portfolio Starter preview" width="100%" style="max-width: 720px; border-radius: 8px;" />
-</div>
+## Run locally
 
-<br />
-
-## Features
-
-- **Astro 7** — static output, zero client-side JavaScript by default
-- **Tailwind CSS v4** — CSS-first config, no `tailwind.config.js` needed
-- **Content Collections** with a typed Zod schema — add a project by dropping a Markdown file in `src/content/work/`
-- **Light & dark mode** — class-based, no flash of unstyled theme on load
-- **Astro Fonts API** — self-hosted Google Fonts, zero layout shift, no third-party requests
-- **View Transitions** — smooth navigation between pages
-- **SEO defaults done right** — canonical URLs, Open Graph, Twitter cards, auto-generated sitemap
-- **Strict TypeScript** — `astro/tsconfigs/strict`, path aliases (`@/components/*`, etc.)
-- **Prettier**, pre-configured for `.astro` files and Tailwind class sorting
-- One accent color and two font variables control the entire visual identity
-
-No state management, no UI kit, no CMS integration —
-add those yourself if your project actually needs them.
-
-## Quick start
+Requires Node.js 22 or later and pnpm.
 
 ```bash
-git clone https://github.com/BracoZS/astro-starter-portfolio.git
-cd astro-starter-portfolio
+git clone https://github.com/quocthaj/portfolio.git
+cd portfolio
 pnpm install
 pnpm dev
 ```
 
-> Any package manager works.
+Then open `http://localhost:4321`.
 
-Open `http://localhost:4321`.
+| Command        | Action                             |
+| -------------- | ---------------------------------- |
+| `pnpm dev`     | Start the dev server               |
+| `pnpm build`   | Type-check, then build to `dist/`  |
+| `pnpm preview` | Serve the production build locally |
+| `pnpm check`   | Type-check only                    |
+| `pnpm format`  | Format the code with Prettier      |
 
-| Command        | Action                                             |
-| -------------- | -------------------------------------------------- |
-| `pnpm dev`     | Start the local dev server                         |
-| `pnpm build`   | Type-check, then build for production to `./dist/` |
-| `pnpm preview` | Preview the production build locally               |
-| `pnpm check`   | Run `astro check` only                             |
-| `pnpm format`  | Format the project with Prettier                   |
-
-## Project structure
+## Structure
 
 ```text
-├── public/
-│   ├── favicon.svg
-│   ├── favicons/
-│   ├── og-image.png          # replace with your own 1200×630 image
-│   └── robots.txt
-├── src/
-│   ├── assets/               # static images and assets
-│   ├── components/           # BaseHead, Button, Footer, Header, SectionHeading, ThemeToggle, WorkRow
-│   ├── content/
-│   │   └── work/*.md         # one file per project
-│   ├── layouts/
-│   │   └── BaseLayout.astro  # <head>, SEO, fonts, theme script
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── about.astro
-│   │   ├── work/[id].astro
-│   │   └── 404.astro
-│   ├── styles/
-│   │   └── global.css        # design tokens + Tailwind import
-│   ├── utils/
-│   │   └── formatDate.ts     # date formatting helpers
-│   ├── content.config.ts     # Zod schema for the "work" collection
-│   └── site.config.ts        # name, bio, email, social links
-├── astro.config.mjs
-└── tsconfig.json
+public/                    favicons, web manifest, og-image.png
+src/
+├── components/            header, footer, list rows, language and theme toggles
+├── content/
+│   ├── project/*.md       project metadata (date, tags, repository)
+│   └── blog/*.md          post metadata
+├── data/translations.json all page copy, in Vietnamese and English
+├── layouts/               shared page shell
+├── pages/                 routes, including robots.txt
+├── styles/global.css      color tokens and Tailwind setup
+├── content.config.ts      content schemas
+└── site.config.ts         domain, name, email, social links, navigation
 ```
 
-## Customizing
+## Editing
 
-**Your info.** Edit `src/site.config.ts` — name, tagline, email, and social links are
-read from this one file by the header, footer, and homepage.
+- **Domain:** change `SITE.url` in `src/site.config.ts`. Canonical URLs, Open Graph URLs, the
+  sitemap and `robots.txt` all follow it.
+- **Page copy:** edit `src/data/translations.json`. Project and post pages render their text from
+  this file, not from the Markdown body.
+- **New project or post:** add a Markdown file under `src/content/`, then add an entry with the same
+  name to both the `vi` and `en` sections of `translations.json`. The build fails without it.
 
-**Colors.** Edit the five custom properties at the top of `src/styles/global.css`
-(`--paper`, `--ink`, `--ink-soft`, `--signal`, `--line`). Every component reads from
-these tokens, so changing them re-skins the whole site.
+## Credits and license
 
-**Fonts.** Swap the three families in the `fonts` array in `astro.config.mjs`. Any
-family available from Google Fonts works — Astro self-hosts it automatically.
-
-**Projects.** Add a Markdown file to `src/content/work/`. Required frontmatter is
-enforced by the schema in `src/content.config.ts`:
-
-```md
----
-title: Project Name
-summary: One sentence, shown in the list view.
-role: Your role on the project
-date: 2026-01-15
-tags: [Astro, TypeScript]
-url: https://example.com # optional
-repo: https://github.com/... # optional
-featured: true # optional, shows it first on the homepage
----
-
-Full write-up in Markdown.
-```
-
-**Open Graph image.** Replace `public/og-image.png` with your own 1200×630 image.
-
-## Deploying
-
-This is a static site — it deploys anywhere that serves static files. See Astro's
-[deployment guides](https://docs.astro.build/en/guides/deploy/) for
-Vercel, Netlify, Cloudflare Pages, and others. Remember to update the `site` value
-in `astro.config.mjs` to your real domain before building — it's used for the
-sitemap and canonical URLs.
-
-## License
-
-MIT — see [LICENSE](./LICENSE). Free to use for personal or commercial projects,
-attribution appreciated but not required.
+Based on [astro-starter-portfolio](https://github.com/BracoZS/astro-starter-portfolio) by BracoZS.
+Released under the [MIT License](./LICENSE).
